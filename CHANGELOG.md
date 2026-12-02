@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased
+
+- chore: update github.com/onsi/ginkgo/v2 to v2.35.0
+
 ## v0.1.3
 
 - chore: update github.com/bborbe/errors to v1.7.1
