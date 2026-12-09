@@ -1,9 +1,9 @@
 module github.com/bborbe/vault-markdown
 
-go 1.27.4
+go 1.27.5
 
 require (
-	github.com/bborbe/errors v1.7.1
+	github.com/bborbe/errors v1.7.2
 	github.com/onsi/ginkgo/v2 v2.35.0
 	github.com/onsi/gomega v1.44.0
 	github.com/yuin/goldmark v1.8.7
