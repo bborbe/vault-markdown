@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased
+
+- feat: sort the frontmatter table's rows by key, ignoring case, instead of listing them in file order; a nested mapping keeps its own order.
+
 ## v0.1.6
 
 - chore: update github.com/bborbe/errors to v1.7.3

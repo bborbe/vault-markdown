@@ -77,6 +77,21 @@ var _ = Describe("Renderer", func() {
 		Expect(out).To(ContainSubstring("<td>status</td><td>active</td>"))
 	})
 
+	It("sorts frontmatter rows by key, ignoring case", func() {
+		out := render(
+			"---\nthemes: t\nstatus: s\nZeta: z\nassignee: a\nnested:\n  b: 1\n  a: 2\n---\n\nbody\n",
+		)
+		Expect(out).To(ContainSubstring(
+			"<tbody>\n" +
+				"<tr><td>assignee</td><td>a</td></tr>\n" +
+				"<tr><td>nested</td><td>b: 1, a: 2</td></tr>\n" +
+				"<tr><td>status</td><td>s</td></tr>\n" +
+				"<tr><td>themes</td><td>t</td></tr>\n" +
+				"<tr><td>Zeta</td><td>z</td></tr>\n" +
+				"</tbody>",
+		))
+	})
+
 	It("renders frontmatter wikilinks as links in every stored form", func() {
 		out := render(fixture("frontmatter_wikilinks"))
 		Expect(out).To(ContainSubstring(
