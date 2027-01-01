@@ -7,7 +7,8 @@ handing off to Obsidian.
 ## Features
 
 - GFM tables and task lists (via goldmark)
-- YAML frontmatter rendered as a two-column `<table class="frontmatter">`
+- YAML frontmatter rendered as a two-column `<table class="frontmatter">`,
+  rows sorted by key ignoring case
 - Callouts: `> [!note] Title` → `<div class="callout" data-callout="note">`
 - Embeds: a line holding only `![[page]]` is inlined one level deep; the
   embedded page's frontmatter is not inlined, and a nested embed is dropped

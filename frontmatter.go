@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"html"
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/bborbe/errors"
@@ -172,18 +173,25 @@ func renderFrontmatter(ctx context.Context, front string, resolver Resolver) (st
 	return b.String(), nil
 }
 
-// writeFrontmatterRows writes one row per mapping entry. The key is escaped;
+// writeFrontmatterRows writes one row per mapping entry, sorted by key ignoring
+// case. A nested mapping keeps its source order. The key is escaped;
 // the value is already safe HTML from frontmatterValue (text escaped, links
 // emitted as markup), so it is written as-is.
 func writeFrontmatterRows(b *strings.Builder, mapping *yaml.Node, resolver Resolver) {
+	type entry struct{ key, value *yaml.Node }
+	entries := make([]entry, 0, len(mapping.Content)/2)
 	for i := 0; i+1 < len(mapping.Content); i += 2 {
-		key := mapping.Content[i].Value
-		value := frontmatterValue(mapping.Content[i+1], resolver)
+		entries = append(entries, entry{key: mapping.Content[i], value: mapping.Content[i+1]})
+	}
+	slices.SortStableFunc(entries, func(a, b entry) int {
+		return strings.Compare(strings.ToLower(a.key.Value), strings.ToLower(b.key.Value))
+	})
+	for _, e := range entries {
 		fmt.Fprintf(
 			b,
 			"<tr><td>%s</td><td>%s</td></tr>\n",
-			html.EscapeString(key),
-			value,
+			html.EscapeString(e.key.Value),
+			frontmatterValue(e.value, resolver),
 		)
 	}
 }
