@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## Unreleased
+## v0.2.0
 
 - feat: sort the frontmatter table's rows by key, ignoring case, instead of listing them in file order; a nested mapping keeps its own order.
 
