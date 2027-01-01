@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased
+
+- chore: update github.com/bborbe/errors to v1.7.4, github.com/onsi/ginkgo/v2 to v2.41.1, github.com/onsi/gomega to v1.47.7, github.com/yuin/goldmark to v1.8.8
+
 ## v0.1.6
 
 - chore: update github.com/bborbe/errors to v1.7.3
